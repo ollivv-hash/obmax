@@ -11666,6 +11666,9 @@ Future<bool> shouldForceTranscodeForDolbyVisionQueue(
     return true;
   }
 
+  // OBMAX: no server picture conversion, so no Dolby Vision question either.
+  if (!ObMaxFeatures.serverConvertsPicture) return false;
+
   if (PlatformDetection.supportsDolbyVision) {
     return false;
   }

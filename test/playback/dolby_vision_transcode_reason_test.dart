@@ -6,6 +6,7 @@ import 'package:moonfin/di/modules/playback_module.dart';
 import 'package:moonfin/preference/preference_constants.dart';
 import 'package:moonfin/preference/user_preferences.dart';
 import 'package:moonfin/util/platform_detection.dart';
+import 'package:moonfin/obmax/obmax_features.dart'; // OBMAX
 import 'package:playback_core/playback_core.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -57,6 +58,8 @@ void main() {
   late UserPreferences prefs;
 
   setUp(() async {
+    // OBMAX: these check Moonfin's server fallback.
+    ObMaxFeatures.serverConvertsPicture = true;
     SharedPreferences.setMockInitialValues(const {});
     final store = PreferenceStore();
     await store.init();
@@ -68,6 +71,7 @@ void main() {
   });
 
   tearDown(() async {
+    ObMaxFeatures.serverConvertsPicture = false; // OBMAX
     await GetIt.instance.reset();
     debugDefaultTargetPlatformOverride = null;
     PlatformDetection.setTvMode(false);

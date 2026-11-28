@@ -57,6 +57,7 @@ import '../../util/season_queue_context.dart';
 import '../../util/subtitle_track_logic.dart';
 import '../../util/playback_track_selection.dart';
 import '../../util/secondary_subtitle_track_selection.dart';
+import '../../obmax/obmax_features.dart'; // OBMAX
 import '../../obmax/playback/obmax_mac_player.dart'; // OBMAX
 
 final _getIt = GetIt.instance;
@@ -129,6 +130,9 @@ String? dolbyVisionTranscodeReason(
   if (!_needsDolbyVisionFallback(resolution)) {
     return null;
   }
+
+  // OBMAX: the server would send the same picture back, unseekable.
+  if (!ObMaxFeatures.serverConvertsPicture) return null;
 
   if (PlatformDetection.supportsDolbyVision) {
     return null;

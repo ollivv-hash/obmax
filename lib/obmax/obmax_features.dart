@@ -37,6 +37,16 @@ abstract final class ObMaxFeatures {
   /// Android plays through Media3 only (the path validated with mTLS).
   static const playbackEngineChoice = false;
 
+  /// Whether the server re-encodes the picture of a Dolby Vision file for a
+  /// TV that lacks Dolby Vision or HDR. The OB Max server never transcodes
+  /// video, so it would send the same picture back in a stream that can't be
+  /// seeked (every seek returns to the start), with the audio re-encoded for
+  /// nothing: the file direct plays instead. A Dolby Vision profile no
+  /// Android device decodes still goes to the server. Not const only so the
+  /// upstream Dolby Vision tests can restore Moonfin's behavior; nothing
+  /// else sets it.
+  static bool serverConvertsPicture = false;
+
   /// One OB Max theme, no theme, accent or theme store choice.
   static const themeChoice = false;
 

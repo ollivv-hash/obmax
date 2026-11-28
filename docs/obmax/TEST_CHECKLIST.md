@@ -85,3 +85,4 @@ Rapport : [`SYNC_REPORT_3.1.1.md`](SYNC_REPORT_3.1.1.md). **Un seul APK** pour t
 | T12 | Son au démarrage toujours là (J1) | ☐ | ☐ | ☐ | ☐ | ☐ | |
 | T13 | Dashboard Jellyfin : « OB Max », version 2.3.0 | ☐ | ☐ | ☐ | ☐ | ☐ | |
 | T14 | Accueil : après les derniers ajouts, *Top films / Top séries en streaming du jour*, *Films les plus attendus*, *Nouveautés en numérique*, titres en français | ☐ | ☐ | ☐ | ☐ | ☐ | Clés MDBList et TMDB renseignées dans Moonbase. Sans elles, les lignes sont absentes, sans erreur. |
+| T15 | TV sans HDR (ou sans Dolby Vision) : un épisode Dolby Vision (*Les Anneaux de pouvoir* S03E01) démarre en lecture directe, les sauts avant et arrière tiennent leur position | ☐ | ☐ | ☐ | ☐ | ☐ | Shield sur une TV SDR. Dans le dashboard Jellyfin : *DirectPlay*, aucun ffmpeg lancé. |

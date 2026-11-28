@@ -13,6 +13,7 @@ import 'package:moonfin/data/repositories/offline_repository.dart';
 import 'package:moonfin/preference/user_preferences.dart';
 import 'package:moonfin/ui/screens/detail/item_detail_screen.dart';
 import 'package:moonfin/util/platform_detection.dart';
+import 'package:moonfin/obmax/obmax_features.dart'; // OBMAX
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Regression tests for the completed-download early return in the Android TV
@@ -67,6 +68,8 @@ void main() {
   }
 
   setUp(() async {
+    // OBMAX: these check Moonfin's server fallback.
+    ObMaxFeatures.serverConvertsPicture = true;
     SharedPreferences.setMockInitialValues(const {});
     final store = PreferenceStore();
     await store.init();
@@ -81,6 +84,7 @@ void main() {
   });
 
   tearDown(() async {
+    ObMaxFeatures.serverConvertsPicture = false; // OBMAX
     await GetIt.instance.reset();
     await db.close();
     PlatformDetection.setDisplayHdrTypes(null);

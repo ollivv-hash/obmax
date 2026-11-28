@@ -547,6 +547,19 @@ class _ObMaxAboutScreen extends StatelessWidget {
                 onTap: () {},
               ),
               if (ObMaxUpdater.canCheckFromSettings) const _ObMaxCheckForUpdatesTile(),
+              // Moonfin's diagnostics screen: logs go to the OB Max server
+              // only, with hosts and tokens redacted.
+              _TvSettingsListTile(
+                leading: const Icon(Icons.troubleshoot),
+                title: const Text('Diagnostic'),
+                subtitle: const Text(
+                  'Enregistrer les journaux et les envoyer au serveur en cas '
+                  'de problème',
+                ),
+                onTap: () => context.pushSettingsScreen(
+                  const DiagnosticsSettingsScreen(),
+                ),
+              ),
             ],
           ),
           _SectionHeader(l10n.settingsLegal),
