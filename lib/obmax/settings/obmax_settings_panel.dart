@@ -208,22 +208,6 @@ class _ObMaxPlaybackScreen extends StatelessWidget {
                 ),
               ],
             ),
-            if (PlatformDetection.isMacOS) ...[
-              _SectionHeader('Lecteur'),
-              adaptiveListSection(
-                children: [
-                  SwitchPreferenceTile(
-                    preference: ObMaxMacPlayer.preference,
-                    title: 'Lire avec mpv',
-                    subtitle: 'Moteur de lecture recommandé, avec une grande '
-                        'réserve d’avance. Désactivé, OB Max utilise le lecteur '
-                        'Apple (AetherEngine). Quittez et rouvrez OB Max pour '
-                        'appliquer le changement.',
-                    icon: Icons.ondemand_video,
-                  ),
-                ],
-              ),
-            ],
             _SectionHeader('Enchaînement'),
             adaptiveListSection(
               children: [

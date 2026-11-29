@@ -1,33 +1,24 @@
-import 'package:get_it/get_it.dart';
-import 'package:jellyfin_preference/jellyfin_preference.dart';
-
-import '../../preference/user_preferences.dart';
 import '../../util/platform_detection.dart';
 
-/// OB Max: on macOS, videos play through mpv (media_kit, as on Windows)
-/// rather than AetherEngine, unless the user turns it off.
+/// OB Max: which engine plays the videos on Apple platforms.
 ///
-/// AetherEngine reads ahead 8 to 16 MB over the network, a few seconds of a
-/// high bitrate film, and stalls over a remote link that a browser plays
-/// through. mpv keeps up to 256 MiB ahead on desktop, and fixed those stalls
-/// on the Mac that reported them, so it is the default since 2.1.0.
+/// From 2.1.0 to 2.3.0 macOS played through mpv (media_kit) by default,
+/// because AetherEngine read only 8 to 16 MB ahead and stalled over a remote
+/// link. Moonfin 3.1 took libmpv out of the Apple builds (two FFmpeg builds
+/// in one binary abort playback), so since 2.3.0 there is no mpv on macOS
+/// and building its backend stopped the app at startup, on the splash logo.
+/// macOS is back on AetherEngine, as in Moonfin, whose network reader has
+/// had many stall fixes since. The old `obmax_macos_mpv_player` setting is
+/// ignored.
 ///
-/// The backends are built once at startup, so the choice applies after a
-/// restart: [useMpv] is read once and kept for the app's lifetime.
+/// The hooks in upstream code still ask here, so bringing mpv back to macOS
+/// would only take [useMpv] and the media_kit libs.
 abstract final class ObMaxMacPlayer {
-  static final preference = Preference(
-    key: 'obmax_macos_mpv_player',
-    defaultValue: true,
-  );
+  /// mpv plays the videos on this Mac: never, the Apple builds carry no
+  /// libmpv.
+  static bool get useMpv => false;
 
-  static bool? _useMpv;
-
-  /// mpv plays the videos on this Mac.
-  static bool get useMpv => _useMpv ??=
-      PlatformDetection.isMacOS &&
-      GetIt.instance<UserPreferences>().get(preference);
-
-  /// AetherEngine plays the videos: iOS, and macOS unless mpv was chosen.
+  /// AetherEngine plays the videos: iOS and macOS.
   static bool get usesAether =>
       PlatformDetection.isIOS || (PlatformDetection.isMacOS && !useMpv);
 }
