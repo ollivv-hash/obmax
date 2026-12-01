@@ -23,6 +23,32 @@ Pour une install neuve, désinstaller d'abord toute version précédente d'OB Ma
 | R13 | Admin Jellyfin : panneau admin visible ; compte non admin : masqué | ✅ | ✅ | *Réglages > Administration* pour un admin, absent pour les autres. Sur la Shield, les écrans ne sont pas adaptés à la télécommande : vérifier qu'on peut au moins naviguer et revenir. |
 | R14 | Dashboard Jellyfin : le client apparaît comme « OB Max » | ✅ | ✅ | Tableau de bord > Appareils / Activité. |
 
+## Box légère (box TV à mémoire limitée)
+
+Une « box légère » est un appareil Android TV qui remplit au moins un de ces critères : `isLowRamDevice`, RAM ≤ 2 Go, GPU Vivante. Appareil de référence : Bouygtel4K (1,5 Go, 32 bits, Vivante GC7000XS). Réglages appliqués **uniquement** sur ces appareils :
+- tampon Media3 limité à 24 Mo (15 à 30 s), la limite en octets passant avant la durée ;
+- bandes-annonces de la media bar bloquées (affiche fixe), sans modifier le réglage synchronisé du compte ;
+- GPU Vivante seulement : interface Flutter remise à l'endroit pendant la lecture (`scaleY=-1` sur les `FlutterImageView` de la composition hybride, sans toucher à la vidéo) ;
+- trace mémoire de chaque lecture dans logcat.
+
+Commandes (box : `-s 192.168.1.35:5555`) :
+- détection : `adb logcat -d -s ObMaxDevice` → `box légère=oui|non (modèle=…, RAM=…, lowRam=…, GPU=…)` ;
+- mémoire pendant la lecture : `adb logcat -d -s ObMaxLightBox` (étapes `player-created`, `decoder …`, `first-frame`, `first-frame+30s`), puis `adb shell dumpsys meminfo <package>` ;
+- sur cette box, le zram absorbe une grande part de la mémoire : relever **PSS et SwapPss**. Les tampons GPU (environ 25 Mo par ImageReader) n'apparaissent pas dans la ligne « Graphics ».
+
+Référence avant correctif (Bouygtel4K, film 4K, OSD affiché) : PSS 176 Mo + SwapPss 75 Mo ; OSD masqué : 170 + 53 Mo.
+
+| # | Test | Box Bouygues | Shield | Téléphone |
+|---|---|---|---|---|
+| L1 | Détection : box légère = oui sur la Bouygues, non ailleurs (log de démarrage) | ☐ | ☐ | ☐ |
+| L2 | Lecture : interface (OSD, contrôles) à l'endroit, vidéo toujours à l'endroit | ☐ | ☐ | ☐ |
+| L3 | 3 films 4K récents enchaînés (dont un DV 8.6) sans plantage | ☐ | — | — |
+| L4 | Mémoire en lecture 4K : PSS < 150 Mo (et PSS + SwapPss relevés) | ☐ | — | — |
+| L5 | Seek, reprise, sous-titres externes, pistes audio | ☐ | ☐ | ☐ |
+| L6 | Shield : 4K Dolby Vision, bandes-annonces, rendu **strictement identiques à avant** | — | ☐ | — |
+| L7 | Téléphone : aucun changement visible | — | — | ☐ |
+| L8 | Si APK séparé : l'OTA sert la bonne variante à chaque appareil, certificat conservé (sans objet : un seul APK, détection à l'exécution) | — | — | — |
+
 ## En cas d'échec
 
 Voir les commandes `logcat` de `SPIKE_REPORT.md` §4. Côté serveur, une ligne Caddy `TLS handshake error … client didn't provide a certificate` signe un problème de certificat.
