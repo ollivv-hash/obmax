@@ -80,12 +80,16 @@ Ensuite : traduire en français les nouvelles clés, chercher les nouveaux « Mo
 | `pubspec.yaml` (son du splash, 2.2) | Dépendance `audioplayers` (MIT) pour le jingle du splash (`lib/obmax/splash/obmax_splash_sound.dart`). `dependency_overrides` : `audioplayers_linux` → `packages/audioplayers_linux_disabled`, plugin Dart vide qui évite GStreamer au build Linux (pas de son sur Linux). Android : du Kotlin seulement, aucun `.so`, donc le contrôle ABI de `release.ps1` n'est pas touché. `pubspec.lock` suit. |
 | `lib/l10n/app_en.arb`, `app_fr.arb` (son du splash) | Clés `obmaxSplashSoundSetting` et `obmaxSplashSoundSettingSubtitle` (« Son au démarrage »). Les `app_localizations*.dart` sont régénérés. |
 | `lib/ui/screens/settings/settings_side_panel.dart` (son du splash) | Import de `obmax_splash_sound.dart` pour l'interrupteur « Son au démarrage » de *Personnalisation*. |
+| `android/app/src/main/kotlin/org/moonfin/androidtv/MainActivity.kt` (box légère) | Enregistre `ObMaxDevice` (canal `obmax/device`) : détection « box légère » (TV + low-RAM, ≤ 2 Go ou GPU Vivante), journalisée une fois ; sur GPU Vivante, remet à l'endroit les `FlutterImageView` de la composition hybride (interface retournée haut-bas pendant la lecture sur la Bouygtel4K). |
+| `packages/moonfin_native_video/android/src/main/kotlin/org/moonfin/nativevideo/Media3VideoView.kt` | Box légère : `LoadControl` d'`ObMaxLightBox` (24 Mo, 15 à 30 s, octets prioritaires), et trace mémoire (création du lecteur, décodeur, première image, +30 s). Sans effet ailleurs (`ObMaxLightBox.enabled=false`). |
+| `lib/preference/user_preferences.dart` | `resolveMediaBarTrailerPreview()` : pas de bande-annonce sur box légère (`ObMaxDevice.allowsTrailers`). Le réglage synchronisé du compte n'est pas modifié, la Shield garde ses bandes-annonces. |
 
 ## Ressources ajoutées (pas de conflit possible)
 
 - `android/app/src/mobile/res/` : icônes OB Max (mipmaps, adaptive icon sur fond `#080A23`). Elles remplacent celles de `main/res` pour le flavor `mobile`, le seul depuis Moonfin 3.1 (un APK pour téléphones et TV ; le dossier `androidTv/res/` a été retiré). La bannière TV est copiée sous le nom upstream `drawable-nodpi/moonfin_tv_banner.png` : le manifest (`android:banner="@drawable/moonfin_tv_banner"`) reste inchangé.
 - Le splash natif Android 12+ (`values-v31/styles.xml`) utilise déjà `@color/ic_launcher_background` et `@mipmap/ic_launcher_foreground` : il passe automatiquement à `#080A23` + icône OB Max, sans modifier les styles.
 
+- `android/app/src/main/kotlin/org/moonfin/androidtv/obmax/ObMaxDevice.kt`, `packages/moonfin_native_video/android/src/main/kotlin/org/moonfin/nativevideo/ObMaxLightBox.kt`, `lib/obmax/obmax_device.dart` : mode « box légère » (détection, tampon Media3, trace mémoire, interface remise à l'endroit sur Vivante). Voir `docs/obmax/TEST_CHECKLIST.md`, section Box légère.
 - `.github/README.md` : page d'accueil OB Max du dépôt. GitHub l'affiche à la place du `README.md` de Moonfin, qui reste inchangé.
 - `docs/obmax/` : publication (`RELEASE.md`), conception de l'activation (`V2_SPEC.md`), recette (`TEST_CHECKLIST.md`), guide des invités (`guide-installation.html`).
 - `packages/audioplayers_linux_disabled/` : remplaçant vide d'`audioplayers_linux` (voir `pubspec.yaml` ci-dessus). À supprimer si OB Max veut un jour du son sur Linux.
