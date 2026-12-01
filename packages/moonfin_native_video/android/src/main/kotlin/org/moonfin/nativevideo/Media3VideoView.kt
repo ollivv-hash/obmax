@@ -1347,6 +1347,7 @@ class Media3VideoView(
         }
 
         override fun onRenderedFirstFrame() {
+            ObMaxLightBox.onFirstFrame() // OBMAX: box légère
             Media3Bridge.emitEvent(
                 mapOf(
                     "event" to "firstFrameRendered",
@@ -1457,6 +1458,7 @@ class Media3VideoView(
             initializedTimestampMs: Long,
             initializationDurationMs: Long,
         ) {
+            ObMaxLightBox.logMemory("decoder $decoderName") // OBMAX: box légère
             Media3Bridge.emitEvent(
                 mapOf(
                     "event" to "videoDecoderInit",
@@ -1700,6 +1702,7 @@ class Media3VideoView(
     // ceiling so direct play keeps a real runway, leaving local playback
     // durations at their defaults.
     private fun buildLoadControl(): DefaultLoadControl {
+        if (ObMaxLightBox.enabled) return ObMaxLightBox.loadControl() // OBMAX: box légère
         // The floor is media3's small pre track selection minimum on purpose.
         // Its stock byte targets sit near 138MB, more than the entire heap on
         // 128MB devices like the Fire TV Stick HD, so a stock floor lets the
@@ -1931,6 +1934,7 @@ class Media3VideoView(
         audioAttributeState.reset()
         cancelPendingRetime()
         playerCreatedAtMs = SystemClock.elapsedRealtime()
+        ObMaxLightBox.logMemory("player-created") // OBMAX: box légère
         if (role == "main") {
             Media3LogRelay.spuriousAudioPositionListener = audioClockListener
         }
