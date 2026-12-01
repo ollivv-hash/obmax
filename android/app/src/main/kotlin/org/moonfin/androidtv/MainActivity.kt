@@ -360,6 +360,7 @@ class MainActivity : AudioServiceActivity(), GamepadsCompatibleActivity {
         super.configureFlutterEngine(flutterEngine)
         engineHandedToActivity = flutterEngine
         org.moonfin.androidtv.obmax.ObMaxInstaller.register(flutterEngine, this) // OBMAX: OTA
+        org.moonfin.androidtv.obmax.ObMaxDevice.register(flutterEngine, this) // OBMAX: box légère
 
         val bridge = LibretroBridge(
             flutterEngine,

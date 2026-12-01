@@ -11,6 +11,7 @@ import '../preference/preference_constants.dart';
 import '../preference/user_preferences.dart';
 import '../util/game_library.dart';
 import '../util/platform_detection.dart';
+import 'obmax_device.dart';
 import 'obmax_features.dart';
 
 /// OB Max forces the language to French, English only standing behind it for
@@ -34,6 +35,7 @@ abstract final class ObMaxDefaults {
   }
 
   static Future<void> apply() async {
+    await ObMaxDevice.load();
     final prefs = GetIt.instance<UserPreferences>();
     Future<void> force<T>(Preference<T> pref, T value) async {
       if (prefs.get(pref) != value) await prefs.set(pref, value);
@@ -66,7 +68,9 @@ abstract final class ObMaxDefaults {
       );
     }
 
-    // Home: full-screen media bar with trailers, fixed rows.
+    // Home: full-screen media bar with trailers, fixed rows. The trailer
+    // setting is synced per account across devices, so a light box does not
+    // write it: ObMaxDevice.allowsTrailers holds its trailers back instead.
     await force(UserPreferences.mediaBarEnabled, true);
     await force(
       UserPreferences.mediaBarMode,
