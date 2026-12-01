@@ -46,7 +46,7 @@ Une « box légère » est un appareil Android TV qui remplit au moins un de ces
 - GPU Vivante seulement : interface Flutter remise à l'endroit pendant la lecture (`scaleY=-1` sur les `FlutterImageView` de la composition hybride, sans toucher à la vidéo) ;
 - trace mémoire de chaque lecture dans logcat.
 
-Commandes (box : `-s 192.168.1.35:5555`) :
+Commandes (box : `-s <ip-de-la-box>:5555`) :
 - détection : `adb logcat -d -s ObMaxDevice` → `box légère=oui|non (modèle=…, RAM=…, lowRam=…, GPU=…)` ;
 - mémoire pendant la lecture : `adb logcat -d -s ObMaxLightBox` (étapes `player-created`, `decoder …`, `first-frame`, `first-frame+30s`), puis `adb shell dumpsys meminfo <package>` ;
 - sur cette box, le zram absorbe une grande part de la mémoire : relever **PSS et SwapPss**. Les tampons GPU (environ 25 Mo par ImageReader) n'apparaissent pas dans la ligne « Graphics ».
