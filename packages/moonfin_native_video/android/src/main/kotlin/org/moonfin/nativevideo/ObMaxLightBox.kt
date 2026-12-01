@@ -85,7 +85,7 @@ object ObMaxLightBox {
                 Log.i(
                     TAG,
                     "mem $stage: pss=${info.totalPss / 1024}MB" +
-                        " swapPss=${info.totalSwappedOutPss / 1024}MB" +
+                        " swap=${info.getMemoryStat("summary.total-swap") ?: "?"}KB" +
                         " java=${javaUsed shr 20}MB" +
                         " nativeAlloc=${Debug.getNativeHeapAllocatedSize() shr 20}MB" +
                         " nativePss=${info.nativePss / 1024}MB" +
