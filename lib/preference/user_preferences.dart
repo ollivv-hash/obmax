@@ -18,6 +18,7 @@ import '../util/platform_detection.dart';
 import 'home_section_config.dart';
 import 'preference_constants.dart';
 import 'seerr_row_config.dart';
+import '../obmax/obmax_device.dart'; // OBMAX: box légère
 
 class UserPreferences extends ChangeNotifier {
   static const _lastServerIdPreferenceKey = 'pref_last_server_id';
@@ -1026,7 +1027,7 @@ class UserPreferences extends ChangeNotifier {
   /// Whether a media bar trailer may play here. A device on the reduced tier
   /// keeps the still image, because the decoder is what takes it down.
   bool resolveMediaBarTrailerPreview() => inlinePreviewAllowed(
-    userEnabled: get(mediaBarTrailerPreview),
+    userEnabled: get(mediaBarTrailerPreview) && ObMaxDevice.allowsTrailers, // OBMAX: box légère
     tier: resolveDevicePerformanceTier(),
   );
 
